@@ -13,19 +13,20 @@
     <!-- Bootstrap CSS for basic styling and responsiveness -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
 
+    
 </head>
 <body>
     <div class="heading">
-        <h2>Interactive Map</h2>
+        <h2>Etkileşimli Harita</h2>
     </div>
 
     <div class="container mt-2">
         <div class="row controls">
-            <!-- İlçe Kriterler Layer Dropdown -->
+            <!-- İlçe K Layer Dropdown -->
             <div class="col-md-6">
-                <label for="ilceDropdown" class="form-label">İlçe Kriterler Layer:</label>
+                <label for="ilceDropdown" class="form-label">İlçe K Katmanı:</label>
                 <select id="ilceDropdown" class="form-select">
-                    <option value="" disabled selected>Select İlçe Kriterler Layer</option>
+                    <option value="" disabled selected>İlçe K Katmanını Seç</option>
                     <option value="ilce">Ilce</option>
                     <option value="ilceK1">K1</option>
                     <option value="ilceK2">K2</option>
@@ -49,11 +50,11 @@
                     <option value="ilceK76">K76</option>
                 </select>
             </div>
-            <!-- Mahalle Kriterler Layer Dropdown -->
+            <!-- Mahalle K Layer Dropdown -->
             <div class="col-md-6">
-                <label for="mahalleDropdown" class="form-label">Mahalle Kriterler Layer:</label>
+                <label for="mahalleDropdown" class="form-label">Mahalle K Katmanı:</label>
                 <select id="mahalleDropdown" class="form-select">
-                    <option value="" disabled selected>Select Mahalle Kriterler Layer</option>
+                    <option value="" disabled selected>Mahalle K Katmanını Seç</option>
                     <option value="Mahalle">Mahalle</option>
                     <option value="K1">K1</option>
                     <option value="K2">K2</option>
@@ -72,7 +73,7 @@
 
     <!-- Checkbox Controls (positioned absolutely over the map) -->
     <div id="checkboxControl">
-        <strong>WMS Diğer Katmanlar</strong><br>
+        <strong>WMS Katmanları</strong><br>
         <label><input type="checkbox" class="layer-toggle" value="ilce_line" id="ilceLineCheckbox"> İlçe Line</label>
         <div id="ilceLineLabelSwitchContainer" class="switch-container">
             <label class="switch">
@@ -94,45 +95,67 @@
         <label><input type="checkbox" class="layer-toggle" value="saglik_yasli_bak"> Sağlık ve Yaşlı Bakım</label>
         <label><input type="checkbox" class="layer-toggle" value="sosyal_donatilar"> Sosyal Donatılar</label>
         <label><input type="checkbox" class="layer-toggle" value="yollar"> Yollar</label>
+        <label><input type="checkbox" class="layer-toggle" value="arazi_kullanim"> Arazi Kullanımı</label>
         <label><input type="checkbox" class="layer-toggle" value="dem"> DEM</label>
+        <label><input type="checkbox" class="layer-toggle" value="acik_ve_yesil_alanlar"> Açık ve Yeşil Alanlar</label>
+        <label><input type="checkbox" class="layer-toggle" value="egim"> Eğim</label>
+        <!-- New Checkbox for Nufus Dagilimi -->
+        <label><input type="checkbox" class="layer-toggle" value="nufus_dagilimi"> Nüfus Dağılımı</label>
     </div>
 
     <!-- Legends Container (positioned absolutely over the map) -->
     <div id="legendsContainer">
         <!-- These divs will be populated and shown/hidden by JavaScript -->
         <div id="ilceKDropdownLegend" class="legend-control">
-            <strong>İlçe Kriterler Layer Legend</strong>
+            <strong>İlçe K Katmanı Efsanesi</strong>
         </div>
         <div id="mahalleKDropdownLegend" class="legend-control">
-            <strong>Mahalle Kriterler Layer Legend</strong>
+            <strong>Mahalle K Katmanı Efsanesi</strong>
         </div>
         <div id="sosyal_donatilarLegend" class="legend-control">
-            <strong>Sosyal Donatılar Legend</strong>
+            <strong>Sosyal Donatılar Efsanesi</strong>
         </div>
         <div id="calisma_alaniLegend" class="legend-control">
-            <strong>Çalışma Alanı Mahalleleri Legend</strong>
+            <strong>Çalışma Alanı Mahalleleri Efsanesi</strong>
         </div>
         <div id="bisiklet_yoluLegend" class="legend-control">
-            <strong>Bisiklet Yolları Legend</strong>
+            <strong>Bisiklet Yolları Efsanesi</strong>
         </div>
         <div id="duraklarLegend" class="legend-control">
-            <strong>Duraklar Legend</strong>
+            <strong>Duraklar Efsanesi</strong>
         </div>
         <div id="saglik_yasli_bakLegend" class="legend-control">
-            <strong>Sağlık ve Yaşlı Bakım Legend</strong>
+            <strong>Sağlık ve Yaşlı Bakım Efsanesi</strong>
         </div>
         <div id="yollarLegend" class="legend-control">
-            <strong>Yollar Legend</strong>
+            <strong>Yollar Efsanesi</strong>
+        </div>
+        <div id="arazi_kullanimLegend" class="legend-control">
+            <strong>Arazi Kullanımı Efsanesi</strong>
         </div>
         <div id="demLegend" class="legend-control">
-            <strong>Yükseklik ve Düşüklük Legend</strong>
-            <div class="dem-legend-item">
-                <div id="demColorRamp" class="dem-color-ramp-container"></div>
-                <div class="dem-legend-values">
-                    <div class="dem-legend-value top-value">En yüksek : 609 </div>
-                    <div class="dem-legend-value bottom-value">En düşük : -5 </div>
+            <strong>Yükseklik ve Düşüklük Efsanesi</strong>
+            <div class="raster-legend-item">
+                <div id="demColorRamp" class="raster-color-ramp-container"></div>
+                <div class="raster-legend-values">
+                    <div class="raster-legend-value top-value">En yüksek : 609 </div>
+                    <div class="raster-legend-value bottom-value">En düşük : -5 </div>
                 </div>
             </div>
+        </div>
+        <!-- New Legend for Açık ve Yeşil Alanlar -->
+        <div id="acik_ve_yesil_alanlarLegend" class="legend-control">
+            <strong>Açık ve Yeşil Alanlar Efsanesi</strong>
+        </div>
+        <!-- Updated Legend for EGIM -->
+        <div id="egimLegend" class="legend-control">
+            <strong>Eğim (%) Efsanesi</strong>
+            <!-- Content will be populated by JavaScript -->
+        </div>
+        <!-- New Legend for Nufus Dagilimi -->
+        <div id="nufus_dagilimiLegend" class="legend-control">
+            <strong>Nüfus Dağılımı (65+ Yaş) Efsanesi</strong>
+            <!-- Content will be populated by JavaScript -->
         </div>
     </div>
 
@@ -141,6 +164,7 @@
     <!-- Leaflet Geocoder JS -->
     <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
 
+    <!-- Javascript file -->
     <script src="index.js"></script>
     
 </body>
